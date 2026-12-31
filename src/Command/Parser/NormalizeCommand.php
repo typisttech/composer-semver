@@ -10,11 +10,12 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Output\OutputInterface;
 use TypistTech\ComSem\Command\ExecToJson;
 
-#[AsCommand(name: 'parser:normalize', description: 'Normalize a version string using Composer rules', help: <<<HELP
-    Wraps <href=%semver.url%/src/VersionParser.php>Composer\Semver\VersionParser::normalize()</> and returns the normalized version string as JSON.
-
-    See <href=%semver.url%/src/VersionParser.php>%semver.url%/src/VersionParser.php</>
-    HELP, usages: ['v1.2.3'])]
+#[AsCommand(
+    name: 'parser:normalize',
+    description: 'Normalize a version string using Composer rules',
+    help: 'Wraps %method% and returns the normalized version string as JSON.',
+    usages: ['v1.2.3'],
+)]
 final class NormalizeCommand
 {
     use ExecToJson;

@@ -10,11 +10,12 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Output\OutputInterface;
 use TypistTech\ComSem\Command\ExecToJson;
 
-#[AsCommand(name: 'parser:parse-stability', description: 'Parse the stability string for a version', help: <<<HELP
-    Wraps <href=%semver.url%/src/VersionParser.php>Composer\Semver\VersionParser::parseStability()</> and returns the stability string as JSON.
-
-    See <href=%semver.url%/src/VersionParser.php>%semver.url%/src/VersionParser.php</>
-    HELP, usages: ['1.0.0-beta2'])]
+#[AsCommand(
+    name: 'parser:parse-stability',
+    description: 'Parse the stability string for a version',
+    help: 'Wraps %method% and returns the stability string as JSON.',
+    usages: ['1.0.0-beta2'],
+)]
 final class ParseStabilityCommand
 {
     use ExecToJson;

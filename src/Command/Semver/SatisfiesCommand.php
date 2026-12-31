@@ -13,11 +13,7 @@ use TypistTech\ComSem\Command\ExecToJson;
 #[AsCommand(
     name: 'semver:satisfies',
     description: 'Check whether a version satisfies the given constraints',
-    help: <<<HELP
-        Wraps <href=%semver.url%/src/Semver.php>Composer\Semver\Semver::satisfies()</> and returns its boolean result as JSON.
-
-        See <href=%semver.url%/src/Semver.php>%semver.url%/src/Semver.php</>
-        HELP,
+    help: 'Wraps %method% and returns its boolean result as JSON.',
     usages: ["1.2.3 '^1.0'"],
 )]
 final class SatisfiesCommand
