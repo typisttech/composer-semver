@@ -1,2 +1,2 @@
 [tools]
-"github:carthage-software/mago" = "1.29.0"
+mago = { version = "1.66", lazy = true }

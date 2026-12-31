@@ -1,12 +1,12 @@
-#:schema https://mago.carthage.software/1.26.0/schema.json
+#:schema https://mago.carthage.software/1.66.3/schema.json
 # Welcome to Mago!
-# For full documentation, see https://mago.carthage.software/tools/overview
+# For full documentation, see https://mago.carthage.software/1.66.3/en/tools/overview/
 version = "1"
 php-version = "8.5.0"
 
 [source]
 workspace = "."
-paths = ["bin/", "src/", "tests/"]
+paths = ["src/", "tests/"]
 includes = ["vendor"]
 excludes = []
 
@@ -15,34 +15,35 @@ literal-separator = true
 
 [formatter]
 preset = "default"
-always-break-named-arguments-list = true
-always-break-attribute-named-argument-lists = true
 
 [linter]
 integrations = ["symfony", "pest"]
 
 [linter.rules]
+ambiguous-function-call = { enabled = false }
 literal-named-argument = { enabled = false }
-tagged-todo = { enabled = false }
-no-boolean-flag-parameter = { enabled = false }
+halstead = { effort-threshold = 7000 }
 
-# https://mago.carthage.software/tools/analyzer/configuration-reference#strict-mode
 [analyzer]
-find-unused-expressions = true
+plugins = []
+excludes = ["tests/"] # Doesn't work well with mockery.
 find-unused-definitions = true
-find-overly-wide-return-types = true
+find-unused-expressions = true
 analyze-dead-code = true
-check-throws = false # Do not check for missing @throws annotations.
+memoize-properties = true
+# allow-possibly-undefined-array-keys = false # Depercated.
+check-throws = false # Adding @throws yields little benefits.
+find-overly-wide-throw-types = true
+check-dead-catch = false
+check-throw-type-covariance = false
+unchecked-exceptions = ["Error", "LogicException"]
+unchecked-exception-classes = []
 check-missing-override = true
 find-unused-parameters = true
-check-missing-type-hints = true
-check-closure-missing-type-hints = true
-check-arrow-function-missing-type-hints = false # Do not require type hints for arrow functions.
-enforce-class-finality = false # Do not require classes to be final.
-require-api-or-internal = false # Do not require @api nor or @internal annotations.
-check-experimental = true
-
+strict-list-index-checks = true
 strict-array-index-existence = true
+allow-array-truthy-operand = false
+allow-operator-overloading = false
 no-boolean-literal-comparison = true
-
-trust-existence-checks = false
+check-missing-type-hints = true
+register-super-globals = true
