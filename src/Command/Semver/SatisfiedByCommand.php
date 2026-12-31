@@ -9,25 +9,18 @@ use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Output\OutputInterface;
 use TypistTech\ComSem\Command\ExecToJson;
-use UnexpectedValueException;
 
-#[AsCommand(
-    name: 'semver:satisfied-by',
-    description: 'Filter versions by the given constraints',
-    help: <<<HELP
-        Wraps <href=%semver.url%/src/Semver.php>Composer\Semver\Semver::satisfiedBy()</>. The CLI uses <constraints> <versions>... because Symfony requires array arguments to come last.
+#[AsCommand(name: 'semver:satisfied-by', description: 'Filter versions by the given constraints', help: <<<HELP
+    Wraps <href=%semver.url%/src/Semver.php>Composer\Semver\Semver::satisfiedBy()</>. Matching versions keep their original spelling and order.
 
-        See <href=%semver.url%/src/Semver.php>%semver.url%/src/Semver.php</>
-        HELP,
-    usages: ["'^1.0' 1.0.0 1.2.0 2.0.0"],
-)]
-class SatisfiedByCommand
+    See <href=%semver.url%/src/Semver.php>%semver.url%/src/Semver.php</>
+    HELP, usages: ["'^1.0' 1.0.0 1.2.0 2.0.0"])]
+final class SatisfiedByCommand
 {
     use ExecToJson;
 
     /**
      * @param list<string> $versions
-     * @throws UnexpectedValueException
      */
     public function __invoke(
         OutputInterface $output,

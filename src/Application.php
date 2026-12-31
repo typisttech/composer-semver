@@ -7,7 +7,6 @@ namespace TypistTech\ComSem;
 use Composer\InstalledVersions;
 use Override;
 use Symfony\Component\Console\Application as SymfonyConsoleApplication;
-use Symfony\Component\Console\Command\Command;
 use TypistTech\ComSem\Command\Comparator\EqualToCommand;
 use TypistTech\ComSem\Command\Comparator\GreaterThanCommand;
 use TypistTech\ComSem\Command\Comparator\GreaterThanOrEqualToCommand;
@@ -27,32 +26,32 @@ use function sprintf;
 
 final class Application extends SymfonyConsoleApplication
 {
-    /** @var class-string[] */
-    private const array COMMANDS = [
-        // Comparator
-        EqualToCommand::class,
-        GreaterThanCommand::class,
-        GreaterThanOrEqualToCommand::class,
-        LessThanCommand::class,
-        LessThanOrEqualToCommand::class,
-        NotEqualToCommand::class,
-
-        // Parser
-        IsValidCommand::class,
-        NormalizeCommand::class,
-        ParseStabilityCommand::class,
-
-        // Semver
-        RSortCommand::class,
-        SatisfiedByCommand::class,
-        SatisfiesCommand::class,
-        SortCommand::class,
-    ];
-
     public function __construct(string $name = 'ComSem', string $version = '')
     {
         $version = $version !== '' ? $version : $this->getRootPackageVersion();
         parent::__construct($name, $version);
+
+        $handlers = [
+            new EqualToCommand(),
+            new GreaterThanCommand(),
+            new GreaterThanOrEqualToCommand(),
+            new LessThanCommand(),
+            new LessThanOrEqualToCommand(),
+            new NotEqualToCommand(),
+            new IsValidCommand(),
+            new NormalizeCommand(),
+            new ParseStabilityCommand(),
+            new RSortCommand(),
+            new SatisfiedByCommand(),
+            new SatisfiesCommand(),
+            new SortCommand(),
+        ];
+
+        $url = $this->getSemverUrl();
+        foreach ($handlers as $handler) {
+            $command = $this->addCommand($handler);
+            $command?->setHelp(str_replace('%semver.url%', $url, $command->getHelp()));
+        }
     }
 
     private function getRootPackageVersion(): string
@@ -83,32 +82,7 @@ final class Application extends SymfonyConsoleApplication
         ]);
     }
 
-    #[Override]
-    protected function getDefaultCommands(): array
-    {
-        $commands = array_map(
-            function (string $klass): Command {
-                // @mago-expect analysis:unknown-class-instantiation
-                $code = new $klass();
-                // @mago-expect analysis:invalid-argument
-                $command = new Command(null, $code);
-
-                $originalHelp = $command->getHelp();
-                $processedHelp = $this->processCommandHelp($originalHelp);
-                $command->setHelp($processedHelp);
-
-                return $command;
-            },
-            self::COMMANDS,
-        );
-
-        return [
-            ...$commands,
-            ...parent::getDefaultCommands(),
-        ];
-    }
-
-    private function processCommandHelp(string $text): string
+    private function getSemverUrl(): string
     {
         $ref = (string) InstalledVersions::getPrettyVersion('composer/semver');
         if (str_starts_with($ref, 'dev-')) {
@@ -120,8 +94,6 @@ final class Application extends SymfonyConsoleApplication
         $ref = $ref === '' ? (string) InstalledVersions::getReference('composer/semver') : $ref;
         $ref = $ref === '' ? 'main' : $ref;
 
-        $url = sprintf('https://github.com/composer/semver/blob/%s', $ref);
-
-        return str_replace('%semver.url%', $url, $text);
+        return sprintf('https://github.com/composer/semver/blob/%s', $ref);
     }
 }

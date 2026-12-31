@@ -11,16 +11,18 @@ use Symfony\Component\Console\Attribute\AsCommand;
     name: 'comparator:greater-than',
     description: 'Compare whether the first version is greater than the second',
     help: <<<HELP
-        Wraps <href=%semver.url%/src/Comparator.php>Composer\Semver\Comparator::greaterThan()</> and returns its boolean result as JSON.
+        Normalizes both versions before calling <href=%semver.url%/src/Comparator.php>Composer\Semver\Comparator::greaterThan()</>.
 
         See <href=%semver.url%/src/Comparator.php>%semver.url%/src/Comparator.php</>
         HELP,
     usages: ['1.25.0 1.24.0'],
 )]
-class GreaterThanCommand extends AbstractCommand
+final class GreaterThanCommand
 {
+    use ComparesVersions;
+
     #[\Override]
-    protected function compare(string $version1, string $version2): bool
+    private function compare(string $version1, string $version2): bool
     {
         return Comparator::greaterThan($version1, $version2);
     }

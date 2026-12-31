@@ -11,16 +11,18 @@ use Symfony\Component\Console\Attribute\AsCommand;
     name: 'comparator:not-equal-to',
     description: 'Compare whether the two versions are different',
     help: <<<HELP
-        Wraps <href=%semver.url%/src/Comparator.php>Composer\Semver\Comparator::notEqualTo()</> and returns its boolean result as JSON.
+        Normalizes both versions before calling <href=%semver.url%/src/Comparator.php>Composer\Semver\Comparator::notEqualTo()</>.
 
         See <href=%semver.url%/src/Comparator.php>%semver.url%/src/Comparator.php</>
         HELP,
     usages: ['1.24.0 1.25.0'],
 )]
-class NotEqualToCommand extends AbstractCommand
+final class NotEqualToCommand
 {
+    use ComparesVersions;
+
     #[\Override]
-    protected function compare(string $version1, string $version2): bool
+    private function compare(string $version1, string $version2): bool
     {
         return Comparator::notEqualTo($version1, $version2);
     }
