@@ -10,11 +10,12 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Output\OutputInterface;
 use TypistTech\ComSem\Command\ExecToJson;
 
-#[AsCommand(name: 'semver:satisfied-by', description: 'Filter versions by the given constraints', help: <<<HELP
-    Wraps <href=%semver.url%/src/Semver.php>Composer\Semver\Semver::satisfiedBy()</>. Matching versions keep their original spelling and order.
-
-    See <href=%semver.url%/src/Semver.php>%semver.url%/src/Semver.php</>
-    HELP, usages: ["'^1.0' 1.0.0 1.2.0 2.0.0"])]
+#[AsCommand(
+    name: 'semver:satisfied-by',
+    description: 'Filter versions by the given constraints',
+    help: 'Wraps %method%. Matching versions keep their original spelling and order.',
+    usages: ["'^1.0' 1.0.0 1.2.0 2.0.0"],
+)]
 final class SatisfiedByCommand
 {
     use ExecToJson;

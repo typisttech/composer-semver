@@ -10,11 +10,12 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Output\OutputInterface;
 use TypistTech\ComSem\Command\ExecToJson;
 
-#[AsCommand(name: 'semver:sort', description: 'Sort versions in ascending Composer order', help: <<<HELP
-    Wraps <href=%semver.url%/src/Semver.php>Composer\Semver\Semver::sort()</> and preserves the original version strings.
-
-    See <href=%semver.url%/src/Semver.php>%semver.url%/src/Semver.php</>
-    HELP, usages: ['1.0.0-beta 1.0.0 2.0.0'])]
+#[AsCommand(
+    name: 'semver:sort',
+    description: 'Sort versions in ascending Composer order',
+    help: 'Wraps %method% and preserves the original version strings.',
+    usages: ['1.0.0-beta 1.0.0 2.0.0'],
+)]
 final class SortCommand
 {
     use ExecToJson;

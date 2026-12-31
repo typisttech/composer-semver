@@ -47,10 +47,10 @@ final class Application extends SymfonyConsoleApplication
             new SortCommand(),
         ];
 
-        $url = $this->getSemverUrl();
+        $help = new SemverHelp();
         foreach ($handlers as $handler) {
             $command = $this->addCommand($handler);
-            $command?->setHelp(str_replace('%semver.url%', $url, $command->getHelp()));
+            $command?->setHelp($help->format($command));
         }
     }
 
@@ -80,20 +80,5 @@ final class Application extends SymfonyConsoleApplication
             sprintf('symfony/console %s', InstalledVersions::getPrettyVersion('symfony/console') ?? 'UNKNOWN'),
             sprintf('PHP %s (%s)', PHP_VERSION, PHP_SAPI),
         ]);
-    }
-
-    private function getSemverUrl(): string
-    {
-        $ref = (string) InstalledVersions::getPrettyVersion('composer/semver');
-        if (str_starts_with($ref, 'dev-')) {
-            $ref = substr($ref, 4);
-        }
-        if (str_ends_with($ref, '-dev')) {
-            $ref = substr($ref, 0, -4);
-        }
-        $ref = $ref === '' ? (string) InstalledVersions::getReference('composer/semver') : $ref;
-        $ref = $ref === '' ? 'main' : $ref;
-
-        return sprintf('https://github.com/composer/semver/blob/%s', $ref);
     }
 }
