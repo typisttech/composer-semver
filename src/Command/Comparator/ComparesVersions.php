@@ -9,7 +9,7 @@ use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Output\OutputInterface;
 use TypistTech\ComSem\Command\ExecToJson;
 
-abstract class AbstractCommand
+trait ComparesVersions
 {
     use ExecToJson;
 
@@ -23,12 +23,9 @@ abstract class AbstractCommand
         return $this->exec($output, function () use ($version1, $version2): bool {
             $parser = new VersionParser();
 
-            $v1 = $parser->normalize($version1);
-            $v2 = $parser->normalize($version2);
-
-            return $this->compare($v1, $v2);
+            return $this->compare($parser->normalize($version1), $parser->normalize($version2));
         });
     }
 
-    abstract protected function compare(string $version1, string $version2): bool;
+    abstract private function compare(string $version1, string $version2): bool;
 }

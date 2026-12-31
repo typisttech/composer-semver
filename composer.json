@@ -1,5 +1,6 @@
 {
   "name": "typisttech/comsem",
+  "description": "A command-line interface for composer/semver with JSON output.",
   "license": "MIT",
   "type": "project",
   "keywords": [

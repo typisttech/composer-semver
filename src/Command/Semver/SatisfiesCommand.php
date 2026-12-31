@@ -20,7 +20,7 @@ use TypistTech\ComSem\Command\ExecToJson;
         HELP,
     usages: ["1.2.3 '^1.0'"],
 )]
-class SatisfiesCommand
+final class SatisfiesCommand
 {
     use ExecToJson;
 
