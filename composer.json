@@ -32,16 +32,18 @@
     "php": "^8.5",
     "ext-iconv": "*",
     "composer-runtime-api": "^2.2",
-    "composer/semver": "dev-main",
-    "symfony/console": "^8.0"
+    "composer/semver": "^3.6",
+    "symfony/console": "^8.2"
   },
   "require-dev": {
-    "laravel/pao": "^1.0",
-    "mrpunyapal/peststan": "^0.2.9",
-    "pestphp/pest": "^4.6",
+    "laravel/pao": "^1.1",
+    "mockery/mockery": "^1.6",
+    "pestphp/pest": "^5.3",
+    "pestphp/pest-plugin-phpstan": "^5.2",
     "phpstan/extension-installer": "^1.4",
-    "phpstan/phpstan": "^2.1",
+    "phpstan/phpstan": "^2.3",
     "phpstan/phpstan-deprecation-rules": "^2.0",
+    "phpstan/phpstan-mockery": "^2.0",
     "phpstan/phpstan-strict-rules": "^2.0",
     "phpstan/phpstan-symfony": "^2.0"
   },
